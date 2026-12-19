@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A simple income and expense tracker built with HTML, CSS and vanilla JavaScript.">
+  <title>Income &amp; Expense Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1>💰 Income &amp; Expense Tracker</h1>
+      <button id="theme-toggle" class="btn btn-ghost" type="button" aria-pressed="false">
+        <span aria-hidden="true">🌙</span> <span id="theme-label">Dark mode</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Summary cards -->
+    <section class="summary" aria-labelledby="summary-heading">
+      <h2 id="summary-heading" class="visually-hidden">Summary</h2>
+      <div class="card card-income">
+        <p class="card-label">Total Income</p>
+        <p class="card-value" id="total-income">₹0.00</p>
+      </div>
+      <div class="card card-expense">
+        <p class="card-label">Total Expenses</p>
+        <p class="card-value" id="total-expense">₹0.00</p>
+      </div>
+      <div class="card card-balance">
+        <p class="card-label">Balance</p>
+        <p class="card-value" id="balance">₹0.00</p>
+        <p class="card-sub" id="converted-balance" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <div class="layout">
+      <!-- Add / edit form -->
+      <section class="panel" aria-labelledby="form-heading">
+        <h2 id="form-heading">Add transaction</h2>
+        <form id="transaction-form" novalidate>
+          <input type="hidden" id="edit-id">
+
+          <div class="field">
+            <label for="description">Description</label>
+            <input type="text" id="description" name="description" maxlength="60" placeholder="e.g. Pocket money" aria-describedby="description-error">
+            <p class="error" id="description-error" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="amount">Amount (₹)</label>
+            <input type="number" id="amount" name="amount" step="0.01" min="0" inputmode="decimal" placeholder="0.00" aria-describedby="amount-error">
+            <p class="error" id="amount-error" role="alert"></p>
+          </div>
+
+          <fieldset class="field">
+            <legend>Type</legend>
+            <div class="radio-group">
+              <label class="radio"><input type="radio" name="type" value="income"> Income</label>
+              <label class="radio"><input type="radio" name="type" value="expense" checked> Expense</label>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label for="category">Category</label>
+            <select id="category" name="category" aria-describedby="category-error">
+              <option value="">Select a category</option>
+              <option>Food</option>
+              <option>Transport</option>
+              <option>Shopping</option>
+              <option>Bills</option>
+              <option>Entertainment</option>
+              <option>Education</option>
+              <option>Salary</option>
+              <option>Allowance</option>
+              <option>Other</option>
+            </select>
+            <p class="error" id="category-error" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="date">Date</label>
+            <input type="date" id="date" name="date" aria-describedby="date-error">
+            <p class="error" id="date-error" role="alert"></p>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="submit-btn">Add transaction</button>
+            <button type="button" class="btn btn-ghost" id="cancel-edit" hidden>Cancel</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Transactions -->
+      <section class="panel" aria-labelledby="list-heading">
+        <div class="panel-head">
+          <h2 id="list-heading">Transactions</h2>
+          <button type="button" class="btn btn-ghost" id="export-csv">⬇ Export CSV</button>
+        </div>
+
+        <div class="filters">
+          <div class="field">
+            <label for="filter-type">Show</label>
+            <select id="filter-type">
+              <option value="all">All</option>
+              <option value="income">Income</option>
+              <option value="expense">Expenses</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filter-category">Category</label>
+            <select id="filter-category">
+              <option value="all">All categories</option>
+            </select>
+          </div>
+        </div>
+
+        <p class="empty" id="empty-state" hidden>
+          🪙 No transactions yet. Add your first income or expense using the form.
+        </p>
+        <ul class="transaction-list" id="transaction-list" aria-live="polite"></ul>
+      </section>
+    </div>
+
+    <!-- Category summary (stretch) -->
+    <section class="panel" aria-labelledby="category-heading">
+      <h2 id="category-heading">Spending by category</h2>
+      <p class="empty" id="chart-empty">No expenses to show yet.</p>
+      <ul class="bars" id="category-chart"></ul>
+    </section>
+
+    <!-- Currency conversion (stretch) -->
+    <section class="panel" aria-labelledby="currency-heading">
+      <h2 id="currency-heading">Balance in another currency</h2>
+      <div class="currency-row">
+        <label for="currency-select">Convert balance to</label>
+        <select id="currency-select">
+          <option value="">— none —</option>
+          <option value="USD">USD ($)</option>
+          <option value="EUR">EUR (€)</option>
+          <option value="GBP">GBP (£)</option>
+          <option value="JPY">JPY (¥)</option>
+        </select>
+      </div>
+      <p class="hint">Live rates from the free Frankfurter API.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Milestone Project 1 · Built with HTML, CSS &amp; JavaScript</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
